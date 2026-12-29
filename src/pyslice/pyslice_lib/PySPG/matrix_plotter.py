@@ -1,8 +1,10 @@
+# Standard library imports
 import os.path
 import sys
 
-from . import Load
-from .ParamParser import ParamParser
+# Local folder imports
+from . import load
+from .param_parser import ParamParser
 
 #
 #
@@ -34,7 +36,7 @@ class MatrixPlotter:
             var_name = pTmp.variables_list[-2].get_varname()
             print(var_name)
             lastvar_idx = pTmp.entities.index(var_name)
-        except Exception:
+        except Exception:  # noqa BLE001
             sys.stdout = sys.stderr
             print("last_var= ", var_name)
             print("var=", lastvar_idx)
@@ -62,8 +64,6 @@ class MatrixPlotter:
         # Directory where the AGR will be located
         #
         thepath = self.parser_original.directory_tree(None)
-        #
-        #
 
         os.chdir(thepath)
         #
@@ -73,9 +73,9 @@ class MatrixPlotter:
         outputStr = ""
         for i_state in self.parser_last:
             fname = self.parser_last.directory_tree(None) + inname
-            ls = Load.loadXY(fname, self.xcol, self.ycol)
+            ls = load.loadXY(fname, self.xcol, self.ycol)
             ls2 = [
-                str(i[1]) for i in Load.transformXY(ls, self.xformula, self.yformula)
+                str(i[1]) for i in load.transformXY(ls, self.xformula, self.yformula)
             ]
             outputStr += "\t".join(ls2) + "\n"
         with open(outname, "w") as fOut:
@@ -114,7 +114,3 @@ class MatrixPlotter:
         for _ in self.parser_original:
             #    print self.parser_original
             self.__matrix(outname, inname)
-
-
-#
-#

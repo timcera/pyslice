@@ -6,6 +6,7 @@
 #
 
 
+# Standard library imports
 import os.path
 import sys
 
@@ -30,7 +31,7 @@ def usage():
         ' -i in-file.dat : The name of the file read by the executable \n\t\t(by default, "in.dat") '
     )
     print(" - : Reads parameters from standard input ")
-    print("")
+    print()
     print('Repetedly executes "executable". ', end=" ")
     print(
         'If you do not plan to change the name \nof the executable, you can directly modify the "execFile" variable \ninside this script'
@@ -42,13 +43,14 @@ def usage():
 try:
     os.path.isdir(PySPGPATH)
     sys.path.append(os.path.expanduser(PySPGPATH))
-except Exception:
+except Exception:  # noqa BLE001
     sys.stderr.write(f"Error! '{PySPGPATH}' directory NOT FOUND\n")
     sys.exit(2)
 
 try:
+    # Third party imports
     from PySPG import MeanCalculation
-except Exception:
+except Exception:  # noqa BLE001
     sys.stderr.write("Couldn't import PySPG package, check PySPGPATH variable\n")
     sys.stderr.write("And verify that PySPG lives there\n")
     sys.stderr.write(f"actual value: '{PySPGPATH}'\n")
@@ -56,8 +58,9 @@ except Exception:
     sys.exit(2)
 
 try:
-    lsLines = open(paramFile).readlines()
-except Exception:
+    with open(paramFile, encoding="utf8") as params:
+        lsLines = params.readlines()
+except Exception:  # noqa BLE001
     sys.stderr.write(f"Error! Couldn't open '{paramFile}' file\n")
     sys.exit(2)
 

@@ -1,8 +1,10 @@
+# Standard library imports
 import os
 import os.path
 import sys
 
-from .ParamParser import ParamParser
+# Local folder imports
+from .param_parser import ParamParser
 
 #
 #
@@ -41,15 +43,16 @@ class Executor:
         try:
             if not os.path.isdir(way2):
                 os.makedirs(way2)
-        except Exception:
+        except Exception:  # noqa BLE001
             print(f"Error!! creating directory: '{way2}'")
             sys.exit(1)
 
         os.chdir(way2)
 
-        with open(inname, "w") as fparam:
+        with open(inname, "w", encoding="utf8") as fparam:
             fparam.write(str(self.parser))
-        open(outname, "a").write(f"{self.parser.output_tree(self.limit)}	")
+        with open(outname, "a", encoding="utf8") as oparam:
+            oparam.write(f"{self.parser.output_tree(self.limit)}	")
 
         os.system(f"{exename} >> {outname} ")
 
@@ -63,9 +66,3 @@ class Executor:
         """
         for _ in self.parser:
             self.run(command, outfile, inname)
-
-
-#
-#
-#
-#

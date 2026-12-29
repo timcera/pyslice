@@ -6,12 +6,14 @@
 # Please visit www.gnu.org
 """
 
+# Standard library imports
 import os
 import os.path
 import sys
 
-from . import Load, PyGrace
-from .ParamParser import ParamParser
+# Local folder imports
+from . import load, py_grace
+from .param_parser import ParamParser
 
 
 class Agrizer(ParamParser):
@@ -37,24 +39,23 @@ class Agrizer(ParamParser):
         elpath = ""
         ac_values = self.actual_values()
         for actual in ac_values:
-            title += " %s=%s " % actual
-            legend = " %s = %s " % actual
+            title += f" {actual}={actual} "
+            legend = f" {actual} = {actual} "
 
             if actual[0] in self.isvariable[:-1]:
-                elpath += "%s-%s/" % actual
+                elpath += f"{actual}-{actual}/"
 
         cwd = self._test_paths(elpath)
-        sys.stdout = open(outname, "w")
+        with open(outname, "w", encoding="utf8") as sys.stdout:
+            ls = load.loadXY(inname, self.xcol, self.ycol)
+            ls2 = load.transformXY(ls, self.xformula, self.yformula)
 
-        ls = Load.loadXY(inname, self.xcol, self.ycol)
-        ls2 = Load.transformXY(ls, self.xformula, self.yformula)
+            g1 = py_grace.GraceDocument()
+            g1.set_data(ls2, legend)
 
-        g1 = PyGrace.GraceDocument()
-        g1.set_data(ls2, legend)
-
-        g1.autoscale()
-        self._extracted_from_hist_30(g1, title)
-        g1.dump()
+            g1.autoscale()
+            self._extracted_from_hist_30(g1, title)
+            g1.dump()
 
         os.chdir(cwd)
 
@@ -64,17 +65,17 @@ class Agrizer(ParamParser):
         ac_values = self.actual_values()
         for actual in ac_values:
             if actual[0] in self.isvariable[:-1]:
-                title += " %s=%s " % actual
-                legend = " %s = %s " % actual
-                elpath += "%s-%s/" % actual
+                title += f" {actual}={actual} "
+                legend = f" {actual} = {actual} "
+                elpath += f"{actual}-{actual}/"
 
         cwd = self._test_paths(elpath)
         if isinstance(pattern, str):
             pattern = [pattern]
-        g1 = PyGrace.GraceDocument()
+        g1 = py_grace.GraceDocument()
         for inname in pattern:
             for i in self.var:
-                inname = inname.replace("{%s}" % i, f"{i}-{str(self.act_val(i))}")
+                inname = inname.replace(f"{{{i}}}", f"{i}-{self.act_val(i)!s}")
 
             if os.path.isfile(inname):
                 if not outname:
@@ -82,10 +83,10 @@ class Agrizer(ParamParser):
 
                 else:
                     for i in self.var:
-                        outname = outname.replace(f"{i}", f"{i}-{str(self.act_val(i))}")
+                        outname = outname.replace(f"{i}", f"{i}-{self.act_val(i)!s}")
 
-                ls = Load.loadXY(inname, self.xcol, self.ycol)
-                ls2 = Load.transformXY(ls, self.xformula, self.yformula)
+                ls = load.loadXY(inname, self.xcol, self.ycol)
+                ls2 = load.transformXY(ls, self.xformula, self.yformula)
                 g1.set_data(ls2, legend)
                 g1.set_labels(self.xlabel, self.ylabel)
                 g1.set_scale(self.xscale, self.yscale)
@@ -93,8 +94,8 @@ class Agrizer(ParamParser):
                 g1.set_world(self.minx, self.maxx, self.miny, self.maxy)
                 g1.autoscale(autoscale)
                 g1.autoscale()
-                sys.stdout = open(outname, "w")
-                g1.dump()
+                with open(outname, "w", encoding="utf8") as sys.stdout:
+                    g1.dump()
 
             else:
                 sys.stderr.write(f"skipping {inname}... file does not exist\n")
@@ -105,7 +106,7 @@ class Agrizer(ParamParser):
         try:
             if not os.path.exists(elpath):
                 raise AssertionError("")
-        except Exception:
+        except Exception:  # noqa BLE001
             print(f"Error accessing path: '{elpath}'.")
             sys.exit()
         result = os.getcwd()
@@ -120,38 +121,39 @@ class Agrizer(ParamParser):
 
         for actual in ac_values:
             if actual[0] in self.isvariable[:-1]:
-                elpath += "%s-%s/" % actual
-                title += " %s = %s " % actual
+                elpath += f"{actual}-{actual}/"
+                title += f" {actual} = {actual} "
 
         legend = title
         cwd = os.getcwd()
         try:
             if not os.path.exists(elpath):
                 raise AssertionError("")
-        except Exception:
+        except Exception:  # noqa BLE001
             print(f"Error accessing path: '{elpath}'.")
             sys.exit()
 
         os.chdir(elpath)
         if isinstance(pattern, str):
             pattern = [pattern]
-        g1 = PyGrace.GraceDocument()
+        g1 = py_grace.GraceDocument()
         isSomething = 0  # false the document is void
         if not outname:
             outname = pattern[0]
         for i in self.var:
-            outname = outname.replace("{%s}" % i, f"{i}-{str(self.act_val(i))}")
+            outname = outname.replace(f"{{{i}}}", f"{i}-{self.act_val(i)!s}")
 
         for inname in pattern:
             for i in self.var:
-                inname = inname.replace("{%s}" % i, f"{i}-{str(self.act_val(i))}")
+                inname = inname.replace(f"{{{i}}}", f"{i}-{self.act_val(i)!s}")
 
             if os.path.isfile(inname):
                 isSomething = 1  # true the document is NOT void
 
-                ls = Load.loadY(inname, 0)
+                ls = load.loadY(inname, 0)
                 if mustCalculateDif:
                     ls = [ls[i + 1] - ls[i] for i in range(len(ls) - 1)]
+                # Local folder imports
                 from . import histogram
 
                 hist = histogram.SPGHistogram(self.box_size)
@@ -165,11 +167,11 @@ class Agrizer(ParamParser):
             else:
                 sys.stderr.write(f"skipping {inname}... file does not exist\n")
         if isSomething:
-            sys.stdout = open(outname, "w")
-            self._extracted_from_hist_30(g1, title)
-            g1.set_world(self.minx, self.maxx, self.miny, self.maxy)
-            g1.autoscale(autoscale)
-            g1.dump()
+            with open(outname, "w", encoding="utf8") as sys.stdout:
+                self._extracted_from_hist_30(g1, title)
+                g1.set_world(self.minx, self.maxx, self.miny, self.maxy)
+                g1.autoscale(autoscale)
+                g1.dump()
         os.chdir(cwd)
 
     # TODO Rename this here and in `agr`, `agr_alter` and `hist`

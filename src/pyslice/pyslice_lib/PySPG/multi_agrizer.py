@@ -1,8 +1,10 @@
+# Standard library imports
 import os.path
 import sys
 
-from . import Load, PyGrace
-from .ParamParser import ParamParser
+# Local folder imports
+from . import load, py_grace
+from .param_parser import ParamParser
 
 #
 #
@@ -48,7 +50,7 @@ class MultiAgrizer:
         pTmp = ParamParser(commands)
         try:
             lastvar_idx = pTmp.entities.index(var_name)
-        except Exception:
+        except Exception:  # noqa BLE001
             sys.stdout = sys.stderr
             print("last_var= ", var_name)
             print("var=", lastvar_idx)
@@ -84,39 +86,34 @@ class MultiAgrizer:
         # Directory where the AGR will be located
         #
         thepath = self.parser_original.directory_tree(None)
-        #
-        #
 
         os.chdir(thepath)
-        fOut = open(outname, "w")
+        with open(outname, "w", encoding="utf8") as fOut:
+            g1 = py_grace.GraceDocument()
+            #
+            # Genera los paths donde estan los files
+            #
+            self.parser_last.reset()
+            for i_state in self.parser_last:
+                fname = self.parser_last.directory_tree(None) + inname
+                legend = " ".join([f"{key}={i_state[key]}" for key in i_state])
+                #       print i_state
 
-        g1 = PyGrace.GraceDocument()
-        #
-        # Genera los paths donde estan los files
-        #
-        self.parser_last.reset()
-        for i_state in self.parser_last:
-            fname = self.parser_last.directory_tree(None) + inname
-            legend = " ".join([f"{key}={i_state[key]}" for key in i_state])
-            #       print i_state
+                if self.plottype == "xy":
+                    ls = load.loadXY(fname, self.xcol, self.ycol)
+                    ls2 = load.transformXY(ls, self.xformula, self.yformula)
+                if self.plottype in ["xydy", "xydx"]:
+                    ls = load.loadXYZ(fname, self.xcol, self.ycol, self.zcol)
+                    ls2 = load.transformXYZ(
+                        ls, self.xformula, self.yformula, self.zformula
+                    )
+                g1.set_data(ls2, legend, self.plottype)
 
-            if self.plottype == "xy":
-                ls = Load.loadXY(fname, self.xcol, self.ycol)
-                ls2 = Load.transformXY(ls, self.xformula, self.yformula)
-            if self.plottype in ["xydy", "xydx"]:
-                ls = Load.loadXYZ(fname, self.xcol, self.ycol, self.zcol)
-                ls2 = Load.transformXYZ(ls, self.xformula, self.yformula, self.zformula)
-            g1.set_data(ls2, legend, self.plottype)
-
-        #
-        g1.set_labels(self.xlabel, self.ylabel)
-        g1.set_scale(self.xscale, self.yscale)
-        g1.set_title(self.title)
-        g1.autoscale()
-        g1.dump(fOut)
-        #
-        #
-        #
+            g1.set_labels(self.xlabel, self.ylabel)
+            g1.set_scale(self.xscale, self.yscale)
+            g1.set_title(self.title)
+            g1.autoscale()
+            g1.dump(fOut)
 
         os.chdir(cwd)
 
@@ -128,7 +125,3 @@ class MultiAgrizer:
         for _ in self.parser_original:
             #    print self.parser_original
             self.__agr(outname, inname)
-
-
-#
-#

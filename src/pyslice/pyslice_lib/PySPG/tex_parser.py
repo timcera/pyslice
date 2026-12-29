@@ -1,12 +1,15 @@
+# Standard library imports
 import os
 import os.path
 import sys
+from typing import ClassVar
 
-from .ParamParser import ParamParser
+# Local folder imports
+from .param_parser import ParamParser
 
 
 class TeXParser(ParamParser):
-    replacing_rules = {
+    replacing_rules: ClassVar = {
         r"\s": "_",
         r"\S": "^",
         "\f{Symbol}": " ",
@@ -23,7 +26,7 @@ class TeXParser(ParamParser):
         pTmp = ParamParser(commands)
         try:
             lastvar_idx = pTmp.entities.index(var_name)
-        except Exception:
+        except Exception:  # noqa BLE001
             sys.stdout = sys.stderr
             print("last_var= ", var_name)
             print("var=", lastvar_idx)
@@ -46,8 +49,6 @@ class TeXParser(ParamParser):
         # Directory where the AGR will be located
         #
         thepath = self.parser_original.directory_tree(None)
-        #
-        #
 
         os.chdir(thepath)
         with open(outname, "w") as fOut:
@@ -98,7 +99,7 @@ class TeXParser(ParamParser):
     def __extracted_from___tex_49(self, i, ac_floats):
         print("\\begin{figure}[!ht]")
         print("\\begin{center}")
-        print("\\includegraphics[height=10cm,angle=-90]{%s.eps}" % (i))
+        print(f"\\includegraphics[height=10cm,angle=-90]{i}.eps")
         print("\\end{center}")
         print("\\end{figure}")
         if ac_floats % 12 == 0:

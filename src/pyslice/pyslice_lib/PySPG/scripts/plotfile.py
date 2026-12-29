@@ -3,6 +3,7 @@
 #  outputed by a {}-something directive in a recoursive-directory
 #
 
+# Third party imports
 from PySPG import Agrizer
 
 #
@@ -17,7 +18,7 @@ xlabel = "\\f{Times-Italic}t"
 extension = "psd"
 size = 3
 
-histvec = ["%d{gama}.%s" % (i, extension) for i in range(size)]
+histvec = [f"{i}{{gama}}.{extension}" for i in range(size)]
 
 # configuration File
 inputFile = "param.dat"
@@ -28,9 +29,10 @@ PySPGPATH = "/t/users1/tessonec/devel/"
 
 
 for histvar in histvec:
-    p2 = Agrizer(open(inputFile).readlines())
+    with open(inputFile, encoding="utf8") as infi:
+        p2 = Agrizer(infi.readlines())
 
     p2.xlabel = xlabel
-    p2.ylabel = "\\f{Times-Italic}P\\f{}(%s\\f{})" % xlabel
+    p2.ylabel = f"\\f{{Times-Italic}}P\\f{{}}({xlabel}\\f{{}})"
     p2.yscale = "Logarithmic"
     p2.doit(pattern=histvar)

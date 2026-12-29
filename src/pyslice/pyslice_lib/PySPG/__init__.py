@@ -15,10 +15,11 @@ __all__ = [
     "TeXParser",
 ]
 
-from .Agrizer import Agrizer
-from .Executor import Executor
-from .MatrixPlotter import MatrixPlotter
-from .MeanCalculation import MeanCalculation
-from .MultiAgrizer import MultiAgrizer
-from .ParamParser import ParamParser
-from .TeXParser import TeXParser
+# Local folder imports
+from .agrizer import Agrizer
+from .executor import Executor
+from .matrix_plotter import MatrixPlotter
+from .mean_calculation import MeanCalculation
+from .multi_agrizer import MultiAgrizer
+from .param_parser import ParamParser
+from .tex_parser import TeXParser

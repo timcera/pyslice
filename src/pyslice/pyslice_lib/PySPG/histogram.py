@@ -1,10 +1,12 @@
+# Standard library imports
 import math
+from typing import ClassVar
 
 
 class SPGHistogram:
-    __boxsize = 1
-    __dict = {}
-    __elements = 0
+    __boxsize: ClassVar = 1
+    __dict: ClassVar = {}
+    __elements: ClassVar = 0
 
     def __init__(self, boxsize=1):
         self.__boxsize = boxsize
@@ -45,6 +47,7 @@ class SPGHistogram:
 
 if __name__ == "__main__":
     a = SPGHistogram(0.1)
+    # Standard library imports
     import random
     import sys
     import time

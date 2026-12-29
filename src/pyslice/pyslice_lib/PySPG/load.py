@@ -1,7 +1,9 @@
+# Standard library imports
 import math
 import os
 import sys
 
+# Third party imports
 import numpy as np
 
 
@@ -9,7 +11,7 @@ def loadData(s):
     with open(s) as fIn:
         return [
             list(map(float, strLine.replace("D", "E").strip().split()))
-            for strLine in fIn.readlines()
+            for strLine in fIn
             if strLine.find("nan") == -1
             and strLine.strip() != ""
             and strLine.find("inf") == -1
@@ -17,9 +19,8 @@ def loadData(s):
 
 
 def dumpData(s, data):
-    with open(s, "w") as fout:
-        for line in data:
-            fout.write("\t".join([str(i) for i in line]) + "\n")
+    with open(s, "w", encoding="utf8") as fout:
+        fout.writelines("\t".join([str(i) for i in line]) + "\n" for line in data)
 
 
 def loadXY(s, xCol=0, yCol=1):
@@ -28,8 +29,8 @@ def loadXY(s, xCol=0, yCol=1):
     for line in data:
         try:
             out.append([line[xCol], line[yCol]])
-        except Exception:
-            sys.stderr.write("skipping line %d, wrong size\n" % (data.index(line)))
+        except Exception:  # noqa BLE001
+            sys.stderr.write(f"skipping line {data.index(line)}, wrong size\n")
     return out
 
 
@@ -67,10 +68,9 @@ def loadY(s, yCol=1):
 
     try:
         return [float(line.strip().split()[yCol]) for line in lines if len(line) > 1]
-    except Exception:
+    except Exception:  # noqa BLE001
         sys.stderr.write(
-            " ... error reading file: %s, %d\n"
-            % (os.path.realpath(s), os.path.isfile(s))
+            f" ... error reading file: {os.path.realpath(s)}, {os.path.isfile(s)}\n"
         )
         return [0]
 
@@ -92,8 +92,8 @@ def transformXY(ls, xFormula="x", yFormula="y"):
                 ]
             )
 
-        except Exception:
-            sys.stderr.write(f"skipping line: {str(line)}" + "\n")
+        except Exception:  # noqa BLE001
+            sys.stderr.write(f"skipping line: {line!s}\n")
     return lsOut
 
 
@@ -122,21 +122,21 @@ def histogram(data, nbins, maxboxsize=10000, minx=-1e64, maxx=1e64):
     mina = max(min(data), minx)
     maxa = min(max(data), maxx)
     boxsize = min(maxboxsize, ((maxa - mina) // nbins))
-    out = [0] * int(math.ceil((maxa - mina) // boxsize))
+    out = [0] * math.ceil((maxa - mina) // boxsize)
 
     for idata in data:
         try:
-            pos = int(math.floor((idata - mina) // boxsize))
+            pos = math.floor((idata - mina) // boxsize)
             if pos == len(out):
                 pos = len(out) - 1
-            sys.stderr.write("%d\n" % pos)
+            sys.stderr.write(f"{pos}\n")
             out[pos] += 1
-        except Exception:
+        except Exception:  # noqa BLE001
             sys.stderr.write(f"histogram error!!! len(data) = {len(out)} \n")
             sys.stderr.write(
                 "\n".join(
                     [
-                        f"{str(k)} = {str(locals()[k])}"
+                        f"{k!s} = {locals()[k]!s}"
                         for k in list(locals().keys())
                         if k != "data"
                     ]

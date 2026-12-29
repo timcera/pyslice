@@ -4,6 +4,7 @@
 #
 
 
+# Standard library imports
 import os.path
 import sys
 
@@ -12,13 +13,14 @@ PySPGPATH = "~/devel/"
 try:
     os.path.isdir(PySPGPATH)
     sys.path.append(os.path.expanduser(PySPGPATH))
-except Exception:
+except Exception:  # noqa BLE001
     sys.stderr.write(f"error! '{PySPGPATH}' directory NOT FOUND\n")
     sys.exit(2)
 
 try:
+    # Third party imports
     from PySPG import MultiAgrizer
-except Exception:
+except Exception:  # noqa BLE001
     sys.stderr.write("couldn't import PySPG package, check PySPGPATH variable\n")
     sys.stderr.write("and verify that PySPG lives there\n")
     sys.stderr.write(f"actual value: '{PySPGPATH}'\n")
@@ -63,7 +65,8 @@ inputFile = "param.dat"
 
 
 for kcol, colname in col_contents:
-    p2 = MultiAgrizer(open(inputFile).readlines(), lastvar)
+    with open(inputFile, encoding="utf8") as infi:
+        p2 = MultiAgrizer(infi.readlines(), lastvar)
     p2.xlabel = xlabel
     p2.ylabel = colname
 

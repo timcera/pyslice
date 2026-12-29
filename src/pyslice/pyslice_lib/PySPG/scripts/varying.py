@@ -1,3 +1,4 @@
+# Standard library imports
 import os.path
 import sys
 
@@ -25,15 +26,16 @@ readCIN = False
 try:
     os.path.isdir(PySPGPATH)
     sys.path.append(os.path.expanduser(PySPGPATH))
-except Exception:
+except Exception:  # noqa BLE001
     sys.stderr.write(f"Error! '{PySPGPATH}' directory NOT FOUND\n")
     sys.exit(2)
 
 
 # imports the PySPG library
 try:
+    # Third party imports
     from PySPG import Executor
-except Exception:
+except Exception:  # noqa BLE001
     sys.stderr.write("Couldn't import PySPG package, check PySPGPATH variable\n")
     sys.stderr.write("And verify that PySPG lives there\n")
     sys.stderr.write(f"actual value: '{PySPGPATH}'\n")
@@ -42,8 +44,9 @@ except Exception:
 
 # reads the PySPG parameter file
 try:
-    lsLines = open(paramFile).readlines()
-except Exception:
+    with open(paramFile, encoding="utf8") as lsl:
+        lsLines = lsl.readlines()
+except Exception:  # noqa BLE001
     sys.stderr.write(f"Error! Couldn't open '{paramFile}' file\n")
     sys.exit(2)
 

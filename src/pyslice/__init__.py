@@ -51,6 +51,7 @@ EXAMPLES:
 
 __all__ = ["random"]
 
+# Standard library imports
 import configparser
 import filecmp
 import getopt
@@ -68,13 +69,17 @@ import time
 from contextlib import suppress
 from pathlib import Path
 
+# Third party imports
 from binaryornot.check import is_binary
 
 try:
+    # Standard library imports
     import threading as _threading
 except ImportError:
+    # Third party imports
     import dummy_threading as _threading
 
+# First party imports
 from pyslice.pyslice_lib import PySPG as pyspg
 
 # ===globals======================
@@ -86,7 +91,6 @@ LINEENDS = "\r\n"
 # --option args--
 debug_p = 0
 
-global input_file
 input_file = "pyslice.ini"
 
 # ---other---
@@ -107,13 +111,13 @@ def msg(txt):
 
 def debug(ftn, txt):
     if debug_p:
-        tmp = "".join([modname, ".", ftn, ":", txt, "\n"])
+        tmp = f"{modname}.{ftn}:{txt}\n"
         sys.stdout.write(tmp)
         sys.stdout.flush()
 
 
 def fatal(ftn, txt):
-    tmp = "".join([modname, ".", ftn, ":FATAL:", txt, "\n"])
+    tmp = f"{modname}.{ftn}:FATAL:{txt}\n"
     raise SystemExit(tmp)
 
 
@@ -124,7 +128,7 @@ def usage():
 def assignment(var1, var2):
     try:
         return var1
-    except Exception:
+    except Exception:  # noqa BLE001
         return var2
 
 
@@ -203,7 +207,7 @@ class Pyslice:
     def create_output(self, var_set, dirname, dirs, fnames):
         var_dict = {}
         for variables in var_set[1:]:
-            exec(f"{variables[0]} = {variables[1]}")
+            exec(f"{variables[0]} = {variables[1]}")  # noqa S102
             var_dict[variables[0]] = variables[1]
 
         with suppress(OSError):
@@ -299,7 +303,7 @@ class Pyslice:
                                     if char == "*":
                                         nline.append(linein[index])
                                     else:
-                                        nline.append(line_sub[index])
+                                        nline.append(char)
                                 nline.append(inputf.newlines)
                                 filetotalizer.append("".join(nline))
                         elif keyword_search.search(line):
@@ -396,11 +400,11 @@ class Pyslice:
         max_threads = configuration.getint("flags", "max_threads")
         try:
             comment_code = configuration.get("flags", "comment")
-        except Exception:
+        except Exception:  # noqa BLE001
             comment_code = "qwerty"
         try:
             dt_code = assignment(configuration.get("flags", "active_comment"), "")
-        except Exception:
+        except Exception:  # noqa BLE001
             dt_code = "qwerty"
         CODE = comment_code + dt_code
         _exclude_list = []
@@ -411,7 +415,7 @@ class Pyslice:
         flat_dirs = configuration.getboolean("flags", "flat_dirs")
         try:
             _keep_log = configuration.getboolean("flags", "keep_log")
-        except Exception:
+        except Exception:  # noqa BLE001
             _keep_log = True
 
         program = self.dequote(configuration.get("program", "program"))

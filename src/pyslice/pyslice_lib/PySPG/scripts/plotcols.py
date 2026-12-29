@@ -3,6 +3,7 @@
 #  plotting ONE COLUMN IN ONE FILE
 #
 
+# Standard library imports
 import os.path
 import sys
 
@@ -12,13 +13,14 @@ PySPGPATH = "~/devel/"
 try:
     os.path.isdir(PySPGPATH)
     sys.path.append(os.path.expanduser(PySPGPATH))
-except Exception:
+except Exception:  # noqa BLE001
     sys.stderr.write(f"error! '{PySPGPATH}' directory NOT FOUND\n")
     sys.exit(2)
 
 try:
+    # Third party imports
     from PySPG import MultiAgrizer
-except Exception:
+except Exception:  # noqa BLE001
     sys.stderr.write("couldn't import PySPG package, check PySPGPATH variable\n")
     sys.stderr.write("and verify that PySPG lives there\n")
     sys.stderr.write(f"actual value: '{PySPGPATH}'\n")
@@ -46,19 +48,21 @@ size = 3
 # The output of ct-sr-linfhn is special:
 # the first __size__ columns give SNR
 #
-col_contents_snr = [(i + 1, "\\f{Times-Italic}SNR\\f{}\\s%d" % i) for i in range(size)]
+col_contents_snr = [
+    (i + 1, f"\\f{{Times-Italic}}SNR\\f{{}}\\s{i}") for i in range(size)
+]
 # the second __size__ columns give SAF
 col_contents_saf = [
-    (i + 1 + size, "\\f{Times-Italic}SAF\\f{}\\s%d" % i) for i in range(size)
+    (i + 1 + size, f"\\f{{Times-Italic}}SAF\\f{{}}\\s{i}") for i in range(size)
 ]
 # the third __size__ columns give the jitter
 col_contents_j = [
-    (i + 1 + 2 * size, "\\f{Times-Italic}N\\sS\\f{}%d" % i) for i in range(size)
+    (i + 1 + 2 * size, f"\\f{{Times-Italic}}N\\sS\\f{{}}{i}") for i in range(size)
 ]
 
 # the fourth __size__ columns give the number of spikes
 col_contents_ns = [
-    (i + 1 + 3 * size, "\\f{Times-Italic}N\\sS\\f{}%d" % i) for i in range(size)
+    (i + 1 + 3 * size, f"\\f{{Times-Italic}}N\\sS\\f{{}}{i}") for i in range(size)
 ]
 
 #  let's put all the contents together
@@ -69,11 +73,12 @@ inputFile = "param.dat"
 
 
 for kcol, colname in col_contents:
-    p2 = MultiAgrizer(open(inputFile).readlines(), lastvar)
+    with open(inputFile, encoding="utf8") as magr:
+        p2 = MultiAgrizer(magr.readlines(), lastvar)
     p2.xlabel = xlabel
     p2.ylabel = colname
 
     p2.plottype = "xy"
     p2.ycol = kcol
     p2.xscale = "Logarithmic"
-    p2.doit(f"{str(kcol)}.agr", "out.dat")
+    p2.doit(f"{kcol!s}.agr", "out.dat")

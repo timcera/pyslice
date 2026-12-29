@@ -1,5 +1,7 @@
+# Standard library imports
 import math
 import sys
+from typing import ClassVar
 
 #
 # IMPLEMENTS A GRACE DATASET         ###########
@@ -7,7 +9,7 @@ import sys
 
 
 class GraceDataSet:
-    basdefault = {
+    basdefault: ClassVar = {
         "hidden": "false",
         "type": "xy",
         "baseline type": 0,
@@ -15,7 +17,7 @@ class GraceDataSet:
         "legend": '" "',
     }
 
-    bassymbol = {
+    bassymbol: ClassVar = {
         " ": 1,
         "size": 0.65,
         "color": 1,
@@ -29,9 +31,15 @@ class GraceDataSet:
         "skip": 0,
     }
 
-    basline = {"type": 1, "linestyle": 1, "linewidth": 2.0, "color": 1, "pattern": 1}
+    basline: ClassVar = {
+        "type": 1,
+        "linestyle": 1,
+        "linewidth": 2.0,
+        "color": 1,
+        "pattern": 1,
+    }
 
-    basfill = {"type": 0, "rule": 0, "color": 1, "pattern": 1}
+    basfill: ClassVar = {"type": 0, "rule": 0, "color": 1, "pattern": 1}
 
     def __init__(self, n=0, d=None, gT="xy"):
         if d is None:
@@ -52,7 +60,7 @@ class GraceDataSet:
                 (
                     "\n".join(
                         [
-                            f"@    s{str(self.name)} {a} {str(b)}"
+                            f"@    s{self.name!s} {a} {b!s}"
                             for a, b in list(self.default.items())
                         ]
                     )
@@ -60,7 +68,7 @@ class GraceDataSet:
                 )
                 + "\n".join(
                     [
-                        f"@    s{str(self.name)} symbol {a} {str(b)}"
+                        f"@    s{self.name!s} symbol {a} {b!s}"
                         for a, b in list(self.symbol.items())
                     ]
                 )
@@ -68,16 +76,13 @@ class GraceDataSet:
             )
             + "\n".join(
                 [
-                    f"@    s{str(self.name)} line {a} {str(b)}"
+                    f"@    s{self.name!s} line {a} {b!s}"
                     for a, b in list(self.line.items())
                 ]
             )
             + "\n"
         ) + "\n".join(
-            [
-                f"@    s{str(self.name)} fill {a} {str(b)}"
-                for a, b in list(self.fill.items())
-            ]
+            [f"@    s{self.name!s} fill {a} {b!s}" for a, b in list(self.fill.items())]
         )
 
 
@@ -85,7 +90,7 @@ class GraceDataSet:
 # IMPLEMENTS A GRACE GRAPH           #########
 #
 class GraceGraph:
-    bdefault = {
+    bdefault: ClassVar = {
         " ": "on",
         "hidden": "false",
         "type": "XY",
@@ -93,17 +98,17 @@ class GraceGraph:
         "bar hgap": "0.000000",
     }
 
-    bworld = {"xmin": 0.0, "xmax": 1.0, "ymin": 0.0, "ymax": 1.0}
+    bworld: ClassVar = {"xmin": 0.0, "xmax": 1.0, "ymin": 0.0, "ymax": 1.0}
 
-    bview = {"xmin": 0.18, "xmax": 1.21, "ymin": 0.13, "ymax": 0.88}
+    bview: ClassVar = {"xmin": 0.18, "xmax": 1.21, "ymin": 0.13, "ymax": 0.88}
 
-    btitle = {" ": '" "', "font": 0, "size": 1.5, "color": 1}
+    btitle: ClassVar = {" ": '" "', "font": 0, "size": 1.5, "color": 1}
 
-    bsubtitle = {" ": '" "', "font": 0, "size": 1.0, "color": 1}
+    bsubtitle: ClassVar = {" ": '" "', "font": 0, "size": 1.0, "color": 1}
 
-    baxes = {"scale": "Normal", "invert": "off"}
+    baxes: ClassVar = {"scale": "Normal", "invert": "off"}
 
-    baxis = {
+    baxis: ClassVar = {
         " ": "on",
         "type zero": "false",
         "offset": "0.0 , 0.0",
@@ -154,7 +159,7 @@ class GraceGraph:
         "tick spec type": "none",
     }
 
-    blegend = {
+    blegend: ClassVar = {
         "": "on",
         "loctype": "view",
         " ": "0.85, 0.8",
@@ -173,7 +178,7 @@ class GraceGraph:
         "invert": "false",
     }
 
-    bframe = {
+    bframe: ClassVar = {
         "type": 0,
         "linestyle": 1,
         "linewidth": 1.0,
@@ -214,7 +219,7 @@ class GraceGraph:
                                                     (
                                                         "\n".join(
                                                             [
-                                                                f"@g{str(self.name)} {a} {str(b)}"
+                                                                f"@g{self.name!s} {a} {b!s}"
                                                                 for a, b in list(
                                                                     self.default.items()
                                                                 )
@@ -227,7 +232,7 @@ class GraceGraph:
                                                 )
                                                 + "\n".join(
                                                     [
-                                                        f"@    world {a} {str(b)}"
+                                                        f"@    world {a} {b!s}"
                                                         for a, b in list(
                                                             self.world.items()
                                                         )
@@ -237,7 +242,7 @@ class GraceGraph:
                                             )
                                             + "\n".join(
                                                 [
-                                                    f"@    view {a} {str(b)}"
+                                                    f"@    view {a} {b!s}"
                                                     for a, b in list(self.view.items())
                                                 ]
                                             )
@@ -245,7 +250,7 @@ class GraceGraph:
                                         )
                                         + "\n".join(
                                             [
-                                                f"@    title {a} {str(b)}"
+                                                f"@    title {a} {b!s}"
                                                 for a, b in list(self.title.items())
                                             ]
                                         )
@@ -253,7 +258,7 @@ class GraceGraph:
                                     )
                                     + "\n".join(
                                         [
-                                            f"@    subtitle {a} {str(b)}"
+                                            f"@    subtitle {a} {b!s}"
                                             for a, b in list(self.subtitle.items())
                                         ]
                                     )
@@ -261,7 +266,7 @@ class GraceGraph:
                                 )
                                 + "\n".join(
                                     [
-                                        f"@    xaxes {a} {str(b)}"
+                                        f"@    xaxes {a} {b!s}"
                                         for a, b in list(self.xaxes.items())
                                     ]
                                 )
@@ -269,7 +274,7 @@ class GraceGraph:
                             )
                             + "\n".join(
                                 [
-                                    f"@    yaxes {a} {str(b)}"
+                                    f"@    yaxes {a} {b!s}"
                                     for a, b in list(self.yaxes.items())
                                 ]
                             )
@@ -277,28 +282,23 @@ class GraceGraph:
                         )
                         + "\n".join(
                             [
-                                f"@    xaxis {a} {str(b)}"
+                                f"@    xaxis {a} {b!s}"
                                 for a, b in list(self.xaxis.items())
                             ]
                         )
                         + "\n"
                     )
                     + "\n".join(
-                        [
-                            f"@    yaxis {a} {str(b)}"
-                            for a, b in list(self.yaxis.items())
-                        ]
+                        [f"@    yaxis {a} {b!s}" for a, b in list(self.yaxis.items())]
                     )
                     + "\n"
                 )
                 + "\n".join(
-                    [f"@    legend {a} {str(b)}" for a, b in list(self.legend.items())]
+                    [f"@    legend {a} {b!s}" for a, b in list(self.legend.items())]
                 )
                 + "\n"
             )
-            + "\n".join(
-                [f"@    frame {a} {str(b)}" for a, b in list(self.frame.items())]
-            )
+            + "\n".join([f"@    frame {a} {b!s}" for a, b in list(self.frame.items())])
             + "\n"
         )
 
@@ -309,11 +309,11 @@ class GraceGraph:
 class GraceDocument:
     #
     #:::~ Constants
-    basdefault = {"version": 50100}
+    basdefault: ClassVar = {"version": 50100}
 
-    baspage = {"size": "792,612", "scroll": "5%", "inout": "5%"}
+    baspage: ClassVar = {"size": "792,612", "scroll": "5%", "inout": "5%"}
 
-    basmap_font = {
+    basmap_font: ClassVar = {
         0: ('"Times-Roman"', '"Times-Roman"'),
         1: ('"Times-Italic"', '"Times-Italic"'),
         2: ('"Times-Bold"', '"Times-Bold"'),
@@ -330,7 +330,7 @@ class GraceDocument:
         13: ('"ZapfDingbats"', '"ZapfDingbats"'),
     }
 
-    basmap_color = {
+    basmap_color: ClassVar = {
         0: ((255, 255, 255), '"white"'),
         1: ((0, 0, 0), '"black"'),
         2: ((255, 0, 0), '"red"'),
@@ -363,15 +363,15 @@ class GraceDocument:
         return (
             (
                 (
-                    "\n".join([f"@{a} {str(b)}" for a, b in list(self.default.items())])
+                    "\n".join([f"@{a} {b!s}" for a, b in list(self.default.items())])
                     + "\n"
                 )
-                + "\n".join([f"@page {a} {str(b)}" for a, b in list(self.page.items())])
+                + "\n".join([f"@page {a} {b!s}" for a, b in list(self.page.items())])
                 + "\n"
             )
             + "\n".join(
                 [
-                    f"@map font {str(a)} to {b}, {c}"
+                    f"@map font {a!s} to {b}, {c}"
                     for a, (b, c) in list(self.map_font.items())
                 ]
             )
@@ -391,13 +391,6 @@ class GraceDocument:
                 for a, ((b, c, d), e) in list(self.map_color.items())
             ]
         )
-
-    #
-    #
-    #
-    #
-    #
-    #
 
     def set_data(self, ls, legend="", graphType="xy"):
         newds = GraceDataSet(len(self.datasets), ls, graphType)
@@ -501,8 +494,8 @@ class GraceDocument:
         for i in list(self.datasets.keys()):
             print(self.datasets[i])
         for i in list(self.datasets.keys()):
-            print(f"@target G{str(self.graph.name)}.S{str(i)}")
-            print(f"@type {str(self.datasets[i].default['type'])}")
+            print(f"@target G{self.graph.name!s}.S{i!s}")
+            print(f"@type {self.datasets[i].default['type']!s}")
             print("\n".join(["\t".join(map(str, a)) for a in self.datasets[i].data]))
             print("\n&")
 

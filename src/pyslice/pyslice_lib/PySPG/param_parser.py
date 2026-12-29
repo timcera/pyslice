@@ -6,10 +6,13 @@ Please visit http://www.gnu.org
 """
 
 # :::~ Important: for constants and functions already defined
+# Standard library imports
 import copy
 import sys
+from typing import ClassVar
 
-from . import ParamIterators
+# Local folder imports
+from . import param_iterators
 
 
 class ParamParser:
@@ -28,18 +31,18 @@ class ParamParser:
 
     # :::~ This variable specifies the list separator used while parsing
     # "param.dat"
-    separator = " "
+    separator: ClassVar = " "
 
     # :::~ A dictionary with all the possible iterators
-    iterator_types_dict = {
-        "+": ParamIterators.ItOperatorPlus,
-        "-": ParamIterators.ItOperatorMinus,
-        "*": ParamIterators.ItOperatorProduct,
-        "/": ParamIterators.ItOperatorDivision,
-        "**": ParamIterators.ItOperatorPower,
-        ":": ParamIterators.ItConstant,
-        ".": ParamIterators.ItPunctual,
-        "#": ParamIterators.ItRepetition,
+    iterator_types_dict: ClassVar = {
+        "+": param_iterators.ItOperatorPlus,
+        "-": param_iterators.ItOperatorMinus,
+        "*": param_iterators.ItOperatorProduct,
+        "/": param_iterators.ItOperatorDivision,
+        "**": param_iterators.ItOperatorPower,
+        ":": param_iterators.ItConstant,
+        ".": param_iterators.ItPunctual,
+        "#": param_iterators.ItRepetition,
     }
 
     # :::~ a list with an alternative order if your binary does not read
@@ -192,6 +195,7 @@ entities = {self.entities}"""
 
         """
 
+        # Standard library imports
         import os.path
 
         thepath = os.path.curdir + os.path.sep
@@ -215,13 +219,10 @@ entities = {self.entities}"""
         )
 
 
-#
-#
 if __name__ == "__main__":
     # command=[":a 0","*c 2 6 3",":filename {c}.dat","+d 5 9 4","#2",":end"]
     #  command=["*c 2 18 3"]
     command = [":a 0", "*c 2 6 3", ":filename {c}.dat", "+d 5 9 4", ":end"]
-    #
     print(command)
     pp = ParamParser(command)
     for i in pp:
