@@ -15,7 +15,6 @@ classifiers = [
     "Intended Audience :: Developers",
     "Intended Audience :: End Users/Desktop",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: BSD License",
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3 :: Only",
@@ -43,7 +42,8 @@ keywords = [
     "parametric",
     "simulation"
 ]
-license = {text = "BSD-3-Clause"}
+license = "BSD-3-Clause"
+license-files = ["LICENSE.txt"]
 name = "pyslice"
 requires-python = ">=3.10"
 
@@ -55,15 +55,8 @@ bitbucket = "https://bitbucket.org/timcera/pyslice/src/main/"
 documentation = "https://timcera.bitbucket.io/pyslice/docs/index.html#pyslice-documentation"
 github = "https://github.com/timcera/pyslice"
 
-[tool.check-manifest]
-ignore = [
-    ".coverage",
-    ".deepsource.toml",
-    ".ipynb_checkpoints/*",
-    "docs/_function_autosummary/*"
-]
-
 [tool.commitizen]
+multiline = true
 name = "cz_conventional_commits"
 tag_format = "v$version"
 update_changelog_on_bump = true
@@ -73,12 +66,30 @@ version_files = ["VERSION"]
 [tool.isort]
 profile = "black"
 
+[tool.jupytext]
+formats = "auto:percent"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
+[tool.ruff]
+exclude = [
+    "src/tstoolbox/toolbox_utils"
+]
+fix = true
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.ruff.lint.isort.import-heading]
+first-party = "First party imports"
+future = "Future imports"
+local-folder = "Local folder imports"
+standard-library = "Standard library imports"
+third-party = "Third party imports"
+
 [tool.setuptools]
 include-package-data = true
-license-files = ["LICENSE.txt"]
 
 [tool.setuptools.dynamic]
 readme = {file = "README.rst"}
