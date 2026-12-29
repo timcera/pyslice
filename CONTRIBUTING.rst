@@ -5,7 +5,8 @@ Contributing
 Contributions are welcome, and they are greatly appreciated! Every
 little bit helps, and credit will always be given.
 
-Development is managed on bitbucket at
+Development is managed on github or bitbucket at
+   https://github.com/timcera/pyslice and
    https://bitbucket.org/timcera/pyslice/overview.
 
 Architecture
@@ -43,7 +44,8 @@ Types of Contributions
 Report Bugs
 ~~~~~~~~~~~
 
-Report bugs at https://bitbucket.org/timcera/pyslice
+Report bugs at https://github.com/timcera/pyslice or
+https://bitbucket.org/timcera/pyslice
 
 If you are reporting a bug, please include:
 
@@ -54,14 +56,14 @@ If you are reporting a bug, please include:
 Fix Bugs
 ~~~~~~~~
 
-Look through the bitbucket issues for bugs. Anything tagged with "bug"
-is open to whoever wants to implement it.
+Look through the github or bitbucket issues for bugs. Anything tagged with
+"bug" is open to whoever wants to implement it.
 
 Implement Features
 ~~~~~~~~~~~~~~~~~~
 
-Look through the bitbucket issues for features. Anything tagged with "feature"
-is open to whoever wants to implement it.
+Look through the github or bitbucket issues for features. Anything tagged with
+"feature" is open to whoever wants to implement it.
 
 Write Documentation
 ~~~~~~~~~~~~~~~~~~~
@@ -73,7 +75,8 @@ articles, and such.
 Submit Feedback
 ~~~~~~~~~~~~~~~
 
-The best way to send feedback is to file an issue at https://bitbucket.org/timcera/pyslice
+The best way to send feedback is to file an issue at
+https://github.com/timcera/pyslice or https://bitbucket.org/timcera/pyslice
 
 If you are proposing a feature:
 
@@ -87,22 +90,24 @@ Get Started!
 
 Ready to contribute? Here's how to set up `pyslice` for local development.
 
-1. Fork the `pyslice` repo on bitbucket.
+1. Fork the `pyslice` repo on github or bitbucket.
 2. Clone your fork locally::
 
+    $ git clone git@github.com:your_github_login/pyslice.git
+    # OR
     $ git clone git@bitbucket.org:your_bitbucket_login/pyslice.git
 
-3. Install your local copy into a virtualenv. Assuming you have virtualenvwrapper installed, this is how you set up your fork for local development::
+3. Install your local copy into a virtualenv. Assuming you have
+   virtualenvwrapper installed, this is how you set up your fork for local
+   development::
 
     $ mkvirtualenv pyslice
     $ cd pyslice/
     $ python setup.py develop
 
-4. For testing you also need to install tox, coverage, and flake8::
+4. For testing you also need to install pytest::
 
-    $ pip install tox
-    $ pip install coverage
-    $ pip install flake8
+    $ pip install pytest
 
 5. Create a branch for local development::
 
@@ -110,20 +115,13 @@ Ready to contribute? Here's how to set up `pyslice` for local development.
 
 Now you can make your changes locally.
 
-6. When you're done making changes, check that your changes pass flake8 and the
-tests, including testing other Python versions with tox::
-
-    $ tox
-
-Bring the htmlcov/index.html file up into a browser to make sure that the code has appropriate test coverage.
-
-7. Commit your changes and push your branch to bitbucket::
+6. Commit your changes and push your branch to github or bitbucket::
 
     $ git add .
     $ git commit -m "Your detailed description of your changes."
     $ git push origin name-of-your-bugfix-or-feature
 
-8. Submit a pull request through the bitbucket website.
+7. Submit a pull request through the github or bitbucket website.
 
 Pull Request Guidelines
 -----------------------
@@ -134,4 +132,4 @@ Before you submit a pull request, check that it meets these guidelines:
 2. If the pull request adds functionality, the docs should be updated. Put
    your new functionality into a function with a docstring, and add the
    feature to the list in README.rst.
-3. The pull request should work for Python 2.7, and 3.3.
+3. The pull request should work for Python 3.10+
