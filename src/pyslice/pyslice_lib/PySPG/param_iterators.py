@@ -78,6 +78,11 @@ class ItOperator(SPGIterator):
         #    #   Block that raises exception in the case that iteration
         #    #   requested do not reaches xmax
 
+        # Equal bounds specify one value regardless of the step direction.
+        if xmin == xmax:
+            self.data = [xmin]
+            return
+
         try:
             if (xmin < xmax) and (xmin >= eval(f"{xmin} {self.it_type} {xstep}")):
                 raise AssertionError("")
