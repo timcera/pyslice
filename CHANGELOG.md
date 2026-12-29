@@ -1,3 +1,13 @@
+## v6.0.5 (2026-12-29)
+
+### Fix
+
+- if start=stop there should only be one parameter iterated, this fixes an issue if the step was -1, closes issue #1
+
+### Refactor
+
+- various refactors
+
 ## v6.0.4 (2026-06-11)
 
 ## v6.0.3 (2024-06-17)
